@@ -1,17 +1,378 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdul Wahid — Research Portfolio</title>
-    <meta name="description" content="Abdul Wahid — Senior Research Associate in Robotics & AI at Plaksha University. Embodied AI, Vision-Language Models, Spatial Intelligence." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BghMjK8i.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BBcMWpsg.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdul Wahid</title>
+<meta name="description" content="Abdul Wahid: robot learning, world models, legged-robot RL and robustness evaluation, VLM spatial reasoning, and surgical image registration.">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #111111; --ink2: #4d4c48; --muted: #75736d;
+    --line: #e5e4e0; --soft: #f6f6f4; --link: #1f5fbf; --accent: #eb6834;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,.96); z-index: 5; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+  header.top strong { font-size: 15px; }
+  nav a { color: var(--ink2); font-size: 14px; margin-left: 18px; }
+  .intro { padding: 44px 0 28px; display: grid; grid-template-columns: 1fr 150px; gap: 32px; align-items: start; }
+  .intro h1 { font-size: 32px; line-height: 1.2; margin: 0 0 6px; font-weight: 650; }
+  .intro .role { color: var(--ink2); margin: 0 0 14px; }
+  .intro p { margin: 0 0 12px; color: var(--ink2); }
+  .intro img { width: 150px; height: 190px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+  .links a { margin-right: 16px; font-size: 15px; white-space: nowrap; }
+  section.block { padding: 30px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; font-weight: 600; }
+  .project { margin: 0 0 52px; }
+  .project:last-child { margin-bottom: 8px; }
+  .project h3 { font-size: 21px; line-height: 1.3; margin: 0 0 4px; font-weight: 620; }
+  .meta { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .project p { margin: 0 0 10px; }
+  .project ul { margin: 0 0 14px; padding-left: 20px; }
+  .project li { margin: 0 0 4px; }
+  .note { font-size: 14px; color: var(--ink2); background: var(--soft); border-left: 3px solid var(--line); padding: 8px 12px; margin: 0 0 14px; }
+  .key { font-size: 15px; background: #fff7f2; border-left: 3px solid var(--accent); padding: 9px 13px; margin: 0 0 16px; }
+  table.results { border-collapse: collapse; font-size: 14px; margin: 4px 0 16px; width: 100%; max-width: 640px; }
+  table.results th, table.results td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.results th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+  table.results td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  figure { margin: 0; }
+  figure img, figure video { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .diagram { margin: 6px 0 18px; overflow-x: auto; }
+  .diagram img { min-width: 640px; border: 1px solid var(--line); }
+  .grid { display: grid; gap: 16px; margin: 0 0 16px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .legend { font-size: 13px; color: var(--muted); margin: -8px 0 14px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--accent); background: #fff2ec; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+  ul.timeline { list-style: none; margin: 0; padding: 0; }
+  ul.timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.timeline li:last-child { border-bottom: 0; }
+  ul.timeline .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  ul.timeline .tag { display: inline-block; font-size: 12px; color: var(--accent); border: 1px solid #f5c3ad; border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: 1px; }
+  .exp { display: grid; grid-template-columns: 150px 1fr; gap: 6px 20px; margin: 0 0 18px; }
+  .exp .when { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  .exp h4 { margin: 0; font-size: 16px; font-weight: 620; }
+  .exp .org { color: var(--ink2); font-size: 14.5px; margin: 0 0 4px; }
+  .exp ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--ink2); }
+  ol.pubs { padding-left: 20px; margin: 0; }
+  ol.pubs li { margin: 0 0 8px; }
+  ol.pubs .venue { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) {
+    nav { display: none; }
+    .intro { grid-template-columns: 1fr; }
+    .intro img { width: 120px; height: 150px; order: -1; }
+    .g2, .g3 { grid-template-columns: 1fr; }
+    .exp, ul.timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <strong>Abdul Wahid</strong>
+    <nav>
+      <a href="#timeline">Timeline</a><a href="#current">Current</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="intro">
+  <div>
+    <h1>Abdul Wahid</h1>
+    <p class="role">Senior Research Associate, Robotics Lab, Plaksha University</p>
+    <p>I work on robot learning: world models for manipulation, reinforcement learning and robustness evaluation for legged robots, the spatial reasoning of vision-language models, and how neural representations are compared. Before this I built control software for collaborative robot arms and image-registration methods for surgical navigation.</p>
+    <p class="links">
+      <a href="mailto:abdul.wahid@alumni.iitm.ac.in">Email</a>
+      <a href="cv.pdf">CV (PDF)</a>
+      <a href="https://github.com/TheTensorGeek">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=Z6AEI5AAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/abdul--wahid/">LinkedIn</a>
+    </p>
+  </div>
+  <img src="media/portrait.jpeg" alt="Portrait of Abdul Wahid">
+</div>
+
+<!-- ============================================================ -->
+<section class="block" id="timeline">
+  <h2>Research timeline</h2>
+  <ul class="timeline">
+    <li><span class="when">Dec 2026</span><span>Paper accepted at the <b>UniReps workshop</b> (Unifying Representations in Neural Models), NeurIPS 2026, Paris; presenting online: <a href="#readout">Readout Failure Is Not Information Loss</a>.<span class="tag">upcoming</span></span></li>
+    <li><span class="when">Nov 2026</span><span>Extended version of <b>Shadows of Doubt</b> submitted to CVPR 2027.<span class="tag">under review</span></span></li>
+    <li><span class="when">2026</span><span>Invited to the <b>Google DeepMind APAC Research Symposium</b> (competitive selection).</span></li>
+    <li><span class="when">2026</span><span>Attended <b>ICLR 2026</b> with financial support from the ICLR organizers; three workshop papers at ICLR 2026.</span></li>
+    <li><span class="when">2026</span><span>ICASSP 2026 paper on semi-automated, markerless patient registration with a stereo camera.</span></li>
+    <li><span class="when">2025</span><span>M.S. (by Research) thesis, Electrical Engineering, IIT Madras.</span></li>
+    <li><span class="when">2024</span><span>IEEE-EMBS IECBES 2024 paper comparing stereo 3D-reconstruction methods for surface-based registration.</span></li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="block" id="current">
+  <h2>Current work</h2>
+  <div class="project">
+    <h3>World models for robot learning</h3>
+    <p class="meta">2026 &ndash; present &middot; RoboTwin &middot; LingBot-VA &middot; Wan2.2</p>
+    <p>I am evaluating LingBot-VA, a causal video&ndash;action world model, on the RoboTwin dual-arm manipulation benchmark. LingBot-VA interleaves video and action tokens in one autoregressive sequence and uses a dual-stream Mixture-of-Transformers, so the model's imagined future frames become context for choosing actions. The first experiment measures its task accuracy across RoboTwin tasks.</p>
+    <div class="diagram"><img src="media/diag_lingbot.svg" alt="Pipeline: RoboTwin tasks to LingBot-VA to closed-loop rollout to success and failure analysis"></div>
+    <p>In parallel I am building a contact-aware video&ndash;action policy on the Wan2.2-5B video diffusion backbone, using 162&nbsp;GB of precomputed RoboTwin latents.</p>
+    <p class="note">Results will be posted here when the evaluation is complete.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="block" id="projects">
+  <h2>Projects</h2>
+  <p class="legend"><i></i>In the diagrams, orange boxes mark the parts I designed.</p>
+
+  <!-- Parkour teacher -->
+  <div class="project" id="parkour">
+    <h3>Go2 parkour: environment design and large-scale teacher training</h3>
+    <p class="meta">2026 &middot; Unitree Go2 &middot; NVIDIA Isaac Lab &middot; PPO (RSL-RL) &middot; multi-GPU DDP</p>
+    <p>A privileged parkour teacher for the Unitree Go2, trained in Isaac Lab with a terrain curriculum over gaps, hurdles, steps and tilted stepping stones. I built a harder evaluation environment and retrained the teacher at scale.</p>
+    <ul>
+      <li>22-term reward that replaces raw velocity tracking with potential-based waypoint progress, so the robot cannot farm reward by circling at obstacle edges; added landing-quality, foot-slip, torque-headroom and joint-limit terms.</li>
+      <li>New precision-foothold, composite and overhang terrains; wider friction, mass, centre-of-mass, action-delay and push randomization.</li>
+      <li>8,192 parallel environments on 2&times; RTX A6000 (about 34k simulation steps/s), 6.3k PPO iterations.</li>
+    </ul>
+    <table class="results">
+      <tr><th>Metric</th><th>Result</th></tr>
+      <tr><td>Final terrain curriculum level</td><td class="num">6.0 of 9</td></tr>
+      <tr><td>Held-out development-course success</td><td class="num">84.0%</td></tr>
+      <tr><td>Held-out challenge-course success</td><td class="num">69.2%</td></tr>
+    </table>
+    <figure style="margin-bottom:16px"><img src="media/fig_teacher_training.png" alt="Terrain level rises to 6 by iteration 1,000 and stays there; mean reward rises to about 22"><figcaption>Training curves from the run's TensorBoard log.</figcaption></figure>
+    <div class="grid g3">
+      <figure><video src="media/teacher_step_l9.mp4" poster="media/teacher_step_l9.jpg" muted loop playsinline preload="none" controls></video><figcaption>Steps, level 9 (hardest).</figcaption></figure>
+      <figure><video src="media/teacher_hurdle_l6.mp4" poster="media/teacher_hurdle_l6.jpg" muted loop playsinline preload="none" controls></video><figcaption>Hurdles, level 6: full course completed.</figcaption></figure>
+      <figure><video src="media/teacher_flat_l9.mp4" poster="media/teacher_flat_l9.jpg" muted loop playsinline preload="none" controls></video><figcaption>Rough flat terrain, level 9.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- RobustLab -->
+  <div class="project" id="robustlab">
+    <h3>RobustLab: a robustness test suite for legged-robot policies</h3>
+    <p class="meta">2026 &middot; Python &middot; Isaac Lab / Isaac Gym / MuJoCo &middot; Unitree Go2</p>
+    <p>Legged robotics has no standard test suite for the many ways a walking policy can fail: studies use different courses, obstacle sizes, friction settings and success rules. RobustLab applies one testing process to any robot, policy and simulator.</p>
+    <ul>
+      <li>Turns a URDF, MJCF or USD robot description into a morphology profile, so obstacle sizes scale with the robot. Each simulator runs in its own isolated worker, and every generated world is saved exactly.</li>
+      <li>Eleven terrain families (RS1&ndash;RS11: slippery, rough, slopes, stairs, waveforms, hills, small gaps, a large gap, a high step, mud), each at several geometry and friction settings.</li>
+      <li>Levels build on each other: L1 single terrains, L2 every ordered pair (110 directional families at three difficulties), L3 longer chains and grids, L4&ndash;L7 pushes, delays and sensor errors. A level must pass 70% of its conditions before the next is built, and a failing large world triggers a retest of the pair responsible.</li>
+      <li>Reports success rates with confidence intervals, completion time, failure causes and the hardest condition passed, as a capability profile rather than one score.</li>
+    </ul>
+    <p class="key">Run on the Go2 parkour teacher above (3,888 valid trials, 599 conditions), the policy passed <b>82%</b> of single-terrain conditions but only <b>43%</b> of ordered two-terrain combinations. Terrains it handles alone fail when they appear back to back.</p>
+    <div class="grid g2">
+      <figure><img src="media/fig_robustlab_levels.png" alt="Pass rate 82% at L1, 43% at L2, 57% at L3, against a 70% gate"><figcaption>Measured conditions passed at each level. L3 fell below the 70% gate, so L4&ndash;L7 were not run.</figcaption></figure>
+      <figure><img src="media/fig_robustlab_world.png" alt="Generated world combining a rough slope and a high step"><figcaption>A generated composite world (rough slippery slope into a high step), sized to the Go2.</figcaption></figure>
+    </div>
+    <figure style="margin-bottom:16px"><img src="media/fig_robustlab_terrains.jpg" alt="Parameter drawings for the eleven terrain families RS1 to RS11"><figcaption>The eleven terrain families and the parameters each one varies.</figcaption></figure>
+    <div class="grid g2">
+      <figure><video src="media/robustlab_rs9_rs10_pass.mp4" poster="media/robustlab_rs9_rs10_pass.jpg" muted loop playsinline preload="none" controls></video><figcaption>Large gap followed by a high step (RS9 &rarr; RS10): a passing attempt.</figcaption></figure>
+      <figure><video src="media/robustlab_rs9_rs10_fail.mp4" poster="media/robustlab_rs9_rs10_fail.jpg" muted loop playsinline preload="none" controls></video><figcaption>The same pair: a failing attempt.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- VLM spatial intelligence -->
+  <div class="project" id="vlm-spatial">
+    <h3>Benchmarking spatial intelligence in vision-language models</h3>
+    <p class="meta">2026 &middot; ICLR 2026 workshops</p>
+    <p>Diagnostic benchmarks that probe where VLMs' spatial reasoning breaks down, covering geometric relations, viewpoint consistency and compositional reasoning.</p>
+    <ul>
+      <li><b>Shadows of Doubt:</b> benchmarks whether VLMs can reason about 3D space from shadows. An extended version is under review at CVPR 2027.</li>
+      <li><b>Lost in Motion and Viewpoint:</b> spatio-temporal failures of VLMs when objects move and the camera viewpoint changes.</li>
+    </ul>
+  </div>
+
+  <!-- Representation similarity -->
+  <div class="project" id="readout">
+    <h3>Readout failure is not information loss: a stress test for representation similarity</h3>
+    <p class="meta">2026 &middot; UniReps workshop, NeurIPS 2026 &middot; linear CKA &middot; linear probes</p>
+    <p>If an intervention keeps two representations highly similar but breaks the original classifier, has it removed the task information? Not necessarily. We split a network's hidden space into the span its linear head uses for class contrasts and the orthogonal complement. Scaling the complement leaves every softmax prediction unchanged; deleting the span makes the frozen head output a constant.</p>
+    <ul>
+      <li><b>Exact CKA curve:</b> a closed-form expression for linear CKA between the scaled reference and the deleted representation, showing that CKA approaches 1 at rate O(&beta;<sup>&minus;4</sup>) while the frozen head is at chance.</li>
+      <li><b>Experiments:</b> 20 MLPs on the scikit-learn digits set (two architectures, ten seeds each). The computed CKA matches the formula to within 10<sup>&minus;10</sup>.</li>
+      <li><b>Controls:</b> untrained random-weight networks still allow 95.8% and 94.1% recovery, so the effect does not need feature learning. A synthetic residual that is independent of the labels gives 10.4%, so the test does detect real information loss.</li>
+      <li><b>Recommendation:</b> report structural similarity, frozen-head accuracy and refitted-probe accuracy together before claiming an intervention erased information.</li>
+    </ul>
+    <p class="key">At &beta; = 16, CKA is above 0.9997 for all 20 networks and the original head is at chance (10%), yet a newly fitted linear probe on the same representation reaches 96.5% and 97.8%.</p>
+    <table class="results">
+      <tr><th>Measurement (mean &plusmn; SD, 10 seeds)</th><th>MLP 64</th><th>MLP 128&ndash;64</th></tr>
+      <tr><td>Original frozen head</td><td class="num">98.69 &plusmn; 0.26%</td><td class="num">98.61 &plusmn; 0.26%</td></tr>
+      <tr><td>Deleted span, frozen head</td><td class="num">10.00 &plusmn; 0.23%</td><td class="num">10.06 &plusmn; 0.22%</td></tr>
+      <tr><td>Deleted span, refitted probe</td><td class="num"><b>96.50 &plusmn; 0.96%</b></td><td class="num"><b>97.78 &plusmn; 0.52%</b></td></tr>
+      <tr><td>CKA at &beta; = 1</td><td class="num">0.766</td><td class="num">0.827</td></tr>
+      <tr><td>CKA at &beta; = 16</td><td class="num">0.999915</td><td class="num">0.999851</td></tr>
+    </table>
+    <figure><img src="media/fig_readout_probe.png" alt="Original heads score about 99%; after deleting the head's span the frozen head drops to 10% for all models, but a refitted probe recovers 96.5% and 97.8% for the trained MLPs and only 10.4% for the synthetic control"><figcaption>Test accuracy before and after deleting the head's class-contrast span. Values from the paper's Table 1 and Section 3.</figcaption></figure>
+  </div>
+
+  <!-- VLM reward hacking -->
+  <div class="project" id="vlmrm">
+    <h3>Reward hacking in vision-language reward models</h3>
+    <p class="meta">2026 &middot; CLIP &middot; DQN / SAC (Stable-Baselines3) &middot; Gymnasium</p>
+    <p>VLM-RM (ICLR 2024) uses CLIP similarity between a rendered frame and a text prompt as the reward. I reproduced it and analysed why the agents fail.</p>
+    <ul>
+      <li><b>False success in the reference code.</b> The CartPole test reported 100% success for an agent that never trained: learning started after the run ended, early termination was disabled, and any episode lasting 200 steps counted as a success.</li>
+      <li><b>Flat reward landscape.</b> CLIP rewards for an upright and a hanging pole differ by only 0.0095 (under 1.2%), so the agent settled on a pole-down, spinning exploit. Reward-contrast scaling plus early termination fixed it.</li>
+      <li><b>MountainCar.</b> Three failure modes: centre-cropping hides the hilltop, early termination truncates the VLM reward, and weak spatial contrast in the prompts creates a valley optimum. Full-frame input, spatially anchored prompts and scaled rewards solved it.</li>
+    </ul>
+    <div class="diagram"><img src="media/diag_vlmrm.svg" alt="Rendered frame and text prompts go through CLIP; cosine similarity is rescaled and used as the reward for a DQN or SAC agent"></div>
+    <table class="results">
+      <tr><th>Task</th><th>Before</th><th>After</th></tr>
+      <tr><td>CartPole, balance length</td><td class="num">fails at 256k steps</td><td class="num">477 / 500 within 100k steps</td></tr>
+      <tr><td>MountainCar, success rate</td><td class="num">0% (peak x &le; 0.18)</td><td class="num">100% (peak x = 0.52)</td></tr>
+    </table>
+    <figure style="margin-bottom:16px"><img src="media/fig_vlm_cartpole_landscape.png" alt="Raw CLIP reward varies by about 0.02 across pole angles; scaled reward spans about 1.0"><figcaption>CartPole reward against pole angle: raw (left) and contrast-scaled (right).</figcaption></figure>
+    <div class="grid g2">
+      <figure><img src="media/fig_vlm_cartpole_progress.png" alt="Scaled reward with termination climbs to 477 steps; raw reward stays near 20"><figcaption>CartPole episode length during training for each reward formulation.</figcaption></figure>
+      <figure><img src="media/fig_vlm_mc_trajectories.png" alt="Only iteration 5 reaches the flag; iterations 1 to 4 stay in the valley"><figcaption>MountainCar position over 999 steps: only the final formulation reaches the flag.</figcaption></figure>
+    </div>
+    <div class="grid g2">
+      <figure><video src="media/vlm_cartpole_base.mp4" poster="media/vlm_cartpole_base.jpg" muted loop playsinline preload="none" controls></video><figcaption>CartPole, original reward after 250k steps: the pole falls.</figcaption></figure>
+      <figure><video src="media/vlm_cartpole_fixed.mp4" poster="media/vlm_cartpole_fixed.jpg" muted loop playsinline preload="none" controls></video><figcaption>CartPole, scaled reward after 100k steps: balanced.</figcaption></figure>
+      <figure><video src="media/vlm_mc_failed.mp4" poster="media/vlm_mc_failed.jpg" muted loop playsinline preload="none" controls></video><figcaption>MountainCar, earlier formulation: stuck in the valley.</figcaption></figure>
+      <figure><video src="media/vlm_mc_fixed.mp4" poster="media/vlm_mc_fixed.jpg" muted loop playsinline preload="none" controls></video><figcaption>MountainCar, final formulation: reaches the flag and stays.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- TokenGait -->
+  <div class="project" id="tokengait">
+    <h3>TokenGait: discrete-token world model for cross-embodiment locomotion</h3>
+    <p class="meta">2026 &middot; VQ-VAE &middot; causal transformer &middot; MuJoCo</p>
+    <p>Proprioceptive trajectories from four quadrupeds (Unitree Go2 and A1, ANYmal-B and ANYmal-C) are compressed into a shared VQ-VAE codebook, and a causal transformer predicts future gait tokens. ANYmal-B is held out to test zero-shot transfer.</p>
+    <table class="results">
+      <tr><th>Robot</th><th>Next-token accuracy</th><th>Closed-loop survival (of 300 steps)</th></tr>
+      <tr><td>Go2</td><td class="num">85.6% (83.5% at 16 steps)</td><td class="num">300</td></tr>
+      <tr><td>A1</td><td class="num">72%</td><td class="num">288</td></tr>
+      <tr><td>ANYmal-C</td><td class="num">68%</td><td class="num">294</td></tr>
+      <tr><td>ANYmal-B (held out)</td><td class="num">65%</td><td class="num">300</td></tr>
+    </table>
+    <figure style="margin-bottom:16px;max-width:720px"><img src="media/fig_tokengait_architecture.png" alt="1D CNN encoder, vector-quantized codebook, causal transformer predicting future tokens"><figcaption>Architecture: 1D-CNN encoder, vector-quantized codebook, causal transformer.</figcaption></figure>
+    <div class="grid g3">
+      <figure><img src="media/fig_tokengait_open_loop_accuracy.png" alt="Next-token accuracy against prediction horizon for four robots"><figcaption>Open-loop accuracy against prediction horizon.</figcaption></figure>
+      <figure><img src="media/fig_tokengait_closed_loop_results.png" alt="Closed-loop survival, forward velocity and stability for four robots"><figcaption>Closed-loop survival, forward velocity and stability.</figcaption></figure>
+      <figure><video src="media/tokengait_anymalb.mp4" poster="media/tokengait_anymalb.jpg" muted loop playsinline preload="none" controls></video><figcaption>ANYmal-B gait in MuJoCo.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- Thesis -->
+  <div class="project" id="thesis">
+    <h3>Markerless patient registration for image-guided cranial surgery (M.S. thesis)</h3>
+    <p class="meta">2021 &ndash; 2025 &middot; IIT Madras, HTIC and Stryker &middot; stereo vision &middot; LEAStereo &middot; MATLAB, C++, Python</p>
+    <p>Cranial navigation usually registers the patient to the preoperative CT with adhesive marker masks or by touching landmarks with a tracked pointer. Both are slow and error-prone. I built a stereo-vision system that registers the patient without markers or manual point selection.</p>
+    <ul>
+      <li><b>Stereo rig:</b> two Basler acA1920-155um cameras (Sony IMX174, 1920&times;1200 at 155 fps) on a 19&nbsp;cm baseline with 3.5&deg; toe-in and 12&nbsp;mm lenses, plus an RGB camera for colour mapping; 850&nbsp;nm filters and IR illumination for operating-room tracking conditions.</li>
+      <li><b>Automatic region of interest:</b> an IR LED is found in a 100&nbsp;&micro;s exposure and triangulated, then used to crop the search window and bound the disparity range, which speeds up correspondence search.</li>
+      <li><b>Reconstruction benchmark:</b> BM, SGBM, ELAS and ARW against the CT surface of a head phantom. SGBM was the best classical method, and IR illumination cut errors above 4&nbsp;mm by about 10%. The deep LEAStereo network then beat SGBM at every distance.</li>
+      <li><b>Registration:</b> LEAStereo disparity, dlib 68-point facial landmarks found on the disparity map, 3D landmarks by triangulation, Arun's SVD alignment to the CT landmarks, then ICP refinement.</li>
+    </ul>
+    <div class="diagram"><img src="media/diag_cranial.svg" alt="NIR stereo pair, automatic ROI, LEAStereo disparity, facial landmarks, 3D landmarks, Arun alignment and ICP with CT landmarks, patient-to-CT transform"></div>
+    <table class="results">
+      <tr><th>Registration method</th><th>Mean target registration error (10 points, 3 repeats)</th></tr>
+      <tr><td>Markerless stereo (this work)</td><td class="num"><b>0.973 mm</b> (0.96, 0.99, 0.97)</td></tr>
+      <tr><td>Manual point-to-point with a tracked pointer</td><td class="num">1.123 mm (1.06, 1.20, 1.11)</td></tr>
+    </table>
+    <figure><img src="media/fig_thesis_stereo.png" alt="LEAStereo reconstructs more of the surface within 1 and 2 mm of CT than SGBM at 0.8, 1.0 and 1.2 m"><figcaption>Share of the reconstructed head surface within &plusmn;1&nbsp;mm and &plusmn;2&nbsp;mm of the CT surface, SGBM against LEAStereo.</figcaption></figure>
+  </div>
+
+  <!-- Spine -->
+  <div class="project" id="spine">
+    <h3>AP/LP X-ray registration for robot-assisted spine surgery</h3>
+    <p class="meta">2022 &ndash; 2024 &middot; HTIC, IIT Madras &middot; imaging team</p>
+    <p>For HTIC's robot-assisted spine-surgery system, I worked in the imaging team on the 2D&ndash;2D registration pipeline between anteroposterior (AP) and lateral (LP) intraoperative X-rays, combining classical machine learning and deep learning. Registering the two views keeps the vertebral anatomy and the planned pedicle-screw trajectory consistent across both, which the robot then uses for guidance.</p>
+    <div class="diagram"><img src="media/diag_spine.svg" alt="AP and lateral X-rays are registered into a common frame for linked screw planning and robot guidance"></div>
+    <div class="grid g2">
+      <figure><img src="media/fig_spine_robot.jpg" alt="HTIC spine-surgery robot arm with a tracked tool over a spine phantom, beside a planning screen showing a 3D spine reconstruction"><figcaption>HTIC's spine-surgery robot on a phantom, with the planning software. Photo: HTIC, IIT Madras.</figcaption></figure>
+      <figure><img src="media/fig_spine_figure4.jpg" alt="Navigation screen with RMSE readout, post-operative CT slices with pedicle screws, and AP and lateral C-arm X-rays of placed screws"><figcaption>(A) Accuracy measurement on a phantom CT; (B, C) post-operative CT, axial and sagittal; (D) AP and (E) LP intraoperative C-arm images. From Ansari et al., IEEE SII 2024 (<a href="https://arxiv.org/abs/2406.04644">arXiv:2406.04644</a>, CC BY-NC-SA 4.0).</figcaption></figure>
+    </div>
+    <p>System-level results the HTIC team reported for the intraoperative 2D C-arm workflow, which used automatic fiducial-based registration (<a href="https://arxiv.org/abs/2406.04644">Ansari et al., IEEE SII 2024</a>):</p>
+    <table class="results">
+      <tr><th>Test</th><th>Result</th></tr>
+      <tr><td>Phantom, navigation guidance, 150 samples</td><td>RMSE 1.04 &plusmn; 0.34 mm</td></tr>
+      <tr><td>Cadaver, robot assistance, minimally invasive</td><td>90% Gertzbein&ndash;Robbins grade A, 10% grade B</td></tr>
+      <tr><td>Cadaver, navigation guidance, open surgery</td><td>100% grade A</td></tr>
+      <tr><td>Cadaver, navigation guidance, minimally invasive</td><td>69% grade A, 19% grade B</td></tr>
+      <tr><td>Radiation to the surgical team</td><td>about 3 C-arm images per screw, placement and verification</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="block" id="experience">
+  <h2>Experience</h2>
+  <div class="exp">
+    <div class="when">Nov 2025 &ndash; present</div>
+    <div><h4>Senior Research Associate</h4><p class="org">Robotics Lab, Plaksha University</p>
+      <ul><li>World models for robot learning; RL and robustness evaluation for quadruped locomotion; spatial-reasoning benchmarks for VLMs.</li></ul></div>
+  </div>
+  <div class="exp">
+    <div class="when">Jun 2024 &ndash; Oct 2025</div>
+    <div><h4>Control System Engineer</h4><p class="org">Svaya Robotics</p>
+      <ul><li>Real-time motion and trajectory control in C++ for 6- and 7-axis collaborative manipulators; on-board fault detection, diagnostics and recovery.</li></ul></div>
+  </div>
+  <div class="exp">
+    <div class="when">Jan 2022 &ndash; May 2024</div>
+    <div><h4>Research Associate</h4><p class="org">Healthcare Technology Innovation Centre (HTIC), IIT Madras</p>
+      <ul><li>AP/LP X-ray registration for robot-assisted spine surgery (imaging team).</li></ul></div>
+  </div>
+  <div class="exp">
+    <div class="when">2021 &ndash; 2022</div>
+    <div><h4>Research Intern</h4><p class="org">Stryker, machine vision for image-guided surgery</p>
+      <ul><li>Markerless stereo-vision patient registration for cranial surgery.</li></ul></div>
+  </div>
+  <div class="exp">
+    <div class="when">2021 &ndash; 2025</div>
+    <div><h4>M.S. (by Research), Electrical Engineering</h4><p class="org">Indian Institute of Technology Madras. Advisor: Prof. Mohanasankar Sivaprakasam</p>
+      <ul><li>Thesis: Stereo Vision-Based Markerless Registration Method for Image-Guided Cranial Surgery.</li></ul></div>
+  </div>
+  <div class="exp">
+    <div class="when">2020</div>
+    <div><h4>B.Tech, Electronics and Communication Engineering</h4><p class="org">Jamia Millia Islamia, New Delhi</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="block" id="publications">
+  <h2>Publications</h2>
+  <ol class="pubs">
+    <li>Readout Failure Is Not Information Loss: A Head-Nullspace Stress Test for Representation Similarity. <span class="venue">UniReps Workshop, NeurIPS 2026.</span></li>
+    <li>Shadows of Doubt: Benchmarking Shadow-Based Spatial Reasoning in VLMs. <span class="venue">ICLR Workshop, 2026. Extended version under review at CVPR 2027.</span></li>
+    <li>Lost in Motion and Viewpoint: Spatio-Temporal Failures in VLMs. <span class="venue">ICLR Workshop, 2026.</span></li>
+    <li>Recursive Oversight Decomposition: Domain-Specific Validation in Post-AGI Science. <span class="venue">P-AGI Workshop, ICLR 2026.</span></li>
+    <li>Machine Vision Based Semi-Automated Patient Registration Method in a Stereo Camera Setup. <span class="venue">ICASSP 2026.</span></li>
+    <li>A Comparison of Stereo-Based Methods of 3D Reconstruction for Surface-Based Registration. <span class="venue">IEEE-EMBS IECBES 2024.</span></li>
+    <li>Stereo Vision-Based Markerless Registration Method for Image-Guided Cranial Surgery. <span class="venue">M.S. thesis, IIT Madras, 2025.</span></li>
+  </ol>
+</section>
+
+</main>
+
+<footer><div class="wrap">Abdul Wahid &middot; <a href="mailto:abdul.wahid@alumni.iitm.ac.in">abdul.wahid@alumni.iitm.ac.in</a></div></footer>
+
+<script>
+  // Play videos only while they are on screen.
+  const vids = document.querySelectorAll("video");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target;
+        if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); }
+        else v.pause();
+      }
+    }, { threshold: 0.35 });
+    vids.forEach((v) => io.observe(v));
+  }
+</script>
+</body>
 </html>
