@@ -65,12 +65,20 @@
   ol.pubs { padding-left: 20px; margin: 0; }
   ol.pubs li { margin: 0 0 8px; }
   ol.pubs .venue { color: var(--muted); }
+  ol.pubs .plink { font-size: 14px; margin-left: 4px; }
+  .project h3 a { color: inherit; }
+  .project h3 a:hover { color: var(--link); text-decoration: none; }
+  .plinks { font-size: 14px; margin: -6px 0 12px; }
+  .plinks a { margin-right: 14px; white-space: nowrap; }
+  ul.pindex { list-style: none; margin: 0 0 30px; padding: 0; columns: 2; column-gap: 32px; font-size: 15px; }
+  ul.pindex li { margin: 0 0 6px; break-inside: avoid; }
   footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
   @media (max-width: 720px) {
     nav { display: none; }
     .intro { grid-template-columns: 1fr; }
     .intro img { width: 120px; height: 150px; order: -1; }
     .g2, .g3 { grid-template-columns: 1fr; }
+    ul.pindex { columns: 1; }
     .exp, ul.timeline li { grid-template-columns: 1fr; gap: 2px; }
   }
 </style>
@@ -109,12 +117,12 @@
   <h2>Research timeline</h2>
   <ul class="timeline">
     <li><span class="when">Dec 2026</span><span>Paper accepted at the <b>UniReps workshop</b> (Unifying Representations in Neural Models), NeurIPS 2026, Paris; presenting online: <a href="#readout">Readout Failure Is Not Information Loss</a>.<span class="tag">upcoming</span></span></li>
-    <li><span class="when">Nov 2026</span><span>Extended version of <b>Shadows of Doubt</b> submitted to CVPR 2027.<span class="tag">under review</span></span></li>
+    <li><span class="when">Nov 2026</span><span>Extended version of <a href="#pub-shadows"><b>Shadows of Doubt</b></a> submitted to CVPR 2027.<span class="tag">under review</span></span></li>
     <li><span class="when">2026</span><span>Invited to the <b>Google DeepMind APAC Research Symposium</b> (competitive selection).</span></li>
-    <li><span class="when">2026</span><span>Attended <b>ICLR 2026</b> with financial support from the ICLR organizers; three workshop papers at ICLR 2026.</span></li>
-    <li><span class="when">2026</span><span>ICASSP 2026 paper on semi-automated, markerless patient registration with a stereo camera.</span></li>
-    <li><span class="when">2025</span><span>M.S. (by Research) thesis, Electrical Engineering, IIT Madras.</span></li>
-    <li><span class="when">2024</span><span>IEEE-EMBS IECBES 2024 paper comparing stereo 3D-reconstruction methods for surface-based registration.</span></li>
+    <li><span class="when">2026</span><span>Attended <b>ICLR 2026</b> with financial support from the ICLR organizers; three <a href="#publications">workshop papers</a> at ICLR 2026.</span></li>
+    <li><span class="when">2026</span><span><a href="#pub-icassp">ICASSP 2026 paper</a> on semi-automated, markerless patient registration with a stereo camera.</span></li>
+    <li><span class="when">2025</span><span><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Z6AEI5AAAAAJ&amp;citation_for_view=Z6AEI5AAAAAJ:d1gkVwhDpl0C">M.S. (by Research) thesis</a>, Electrical Engineering, IIT Madras.</span></li>
+    <li><span class="when">2024</span><span><a href="https://ieeexplore.ieee.org/document/10991274">IEEE-EMBS IECBES 2024 paper</a> comparing stereo 3D-reconstruction methods for surface-based registration.</span></li>
   </ul>
 </section>
 
@@ -134,12 +142,23 @@
 <!-- ============================================================ -->
 <section class="block" id="projects">
   <h2>Projects</h2>
+  <ul class="pindex">
+    <li><a href="#parkour">Go2 parkour teacher</a></li>
+    <li><a href="#robustlab">RobustLab</a></li>
+    <li><a href="#vlm-spatial">Spatial intelligence in VLMs</a></li>
+    <li><a href="#readout">Readout failure is not information loss</a></li>
+    <li><a href="#vlmrm">Reward hacking in VLM reward models</a></li>
+    <li><a href="#tokengait">TokenGait</a></li>
+    <li><a href="#thesis">Markerless cranial registration (M.S. thesis)</a></li>
+    <li><a href="#spine">AP/LP X-ray registration for spine surgery</a></li>
+  </ul>
   <p class="legend"><i></i>In the diagrams, orange boxes mark the parts I designed.</p>
 
   <!-- Parkour teacher -->
   <div class="project" id="parkour">
-    <h3>Go2 parkour: environment design and large-scale teacher training</h3>
+    <h3><a href="#parkour">Go2 parkour: environment design and large-scale teacher training</a></h3>
     <p class="meta">2026 &middot; Unitree Go2 &middot; NVIDIA Isaac Lab &middot; PPO (RSL-RL) &middot; multi-GPU DDP</p>
+    <p class="plinks"><a href="#robustlab">Robustness evaluation in RobustLab &darr;</a></p>
     <p>A privileged parkour teacher for the Unitree Go2, trained in Isaac Lab with a terrain curriculum over gaps, hurdles, steps and tilted stepping stones. I built a harder evaluation environment and retrained the teacher at scale.</p>
     <ul>
       <li>22-term reward that replaces raw velocity tracking with potential-based waypoint progress, so the robot cannot farm reward by circling at obstacle edges; added landing-quality, foot-slip, torque-headroom and joint-limit terms.</li>
@@ -162,8 +181,9 @@
 
   <!-- RobustLab -->
   <div class="project" id="robustlab">
-    <h3>RobustLab: a robustness test suite for legged-robot policies</h3>
+    <h3><a href="#robustlab">RobustLab: a robustness test suite for legged-robot policies</a></h3>
     <p class="meta">2026 &middot; Python &middot; Isaac Lab / Isaac Gym / MuJoCo &middot; Unitree Go2</p>
+    <p class="plinks"><a href="#parkour">Policy under test: Go2 parkour teacher &uarr;</a></p>
     <p>Legged robotics has no standard test suite for the many ways a walking policy can fail: studies use different courses, obstacle sizes, friction settings and success rules. RobustLab applies one testing process to any robot, policy and simulator.</p>
     <ul>
       <li>Turns a URDF, MJCF or USD robot description into a morphology profile, so obstacle sizes scale with the robot. Each simulator runs in its own isolated worker, and every generated world is saved exactly.</li>
@@ -185,8 +205,9 @@
 
   <!-- VLM spatial intelligence -->
   <div class="project" id="vlm-spatial">
-    <h3>Benchmarking spatial intelligence in vision-language models</h3>
+    <h3><a href="#vlm-spatial">Benchmarking spatial intelligence in vision-language models</a></h3>
     <p class="meta">2026 &middot; ICLR 2026 workshops</p>
+    <p class="plinks"><a href="#pub-shadows">Shadows of Doubt (publication)</a><a href="#pub-lost">Lost in Motion and Viewpoint (publication)</a></p>
     <p>Diagnostic benchmarks that probe where VLMs' spatial reasoning breaks down, covering geometric relations, viewpoint consistency and compositional reasoning.</p>
     <ul>
       <li><b>Shadows of Doubt:</b> benchmarks whether VLMs can reason about 3D space from shadows. An extended version is under review at CVPR 2027.</li>
@@ -196,8 +217,9 @@
 
   <!-- Representation similarity -->
   <div class="project" id="readout">
-    <h3>Readout failure is not information loss: a stress test for representation similarity</h3>
+    <h3><a href="#readout">Readout failure is not information loss: a stress test for representation similarity</a></h3>
     <p class="meta">2026 &middot; UniReps workshop, NeurIPS 2026 &middot; linear CKA &middot; linear probes</p>
+    <p class="plinks"><a href="https://openreview.net/forum?id=IV0YTUru1w">Paper (OpenReview)</a></p>
     <p>If an intervention keeps two representations highly similar but breaks the original classifier, has it removed the task information? Not necessarily. We split a network's hidden space into the span its linear head uses for class contrasts and the orthogonal complement. Scaling the complement leaves every softmax prediction unchanged; deleting the span makes the frozen head output a constant.</p>
     <ul>
       <li><b>Exact CKA curve:</b> a closed-form expression for linear CKA between the scaled reference and the deleted representation, showing that CKA approaches 1 at rate O(&beta;<sup>&minus;4</sup>) while the frozen head is at chance.</li>
@@ -219,8 +241,9 @@
 
   <!-- VLM reward hacking -->
   <div class="project" id="vlmrm">
-    <h3>Reward hacking in vision-language reward models</h3>
+    <h3><a href="#vlmrm">Reward hacking in vision-language reward models</a></h3>
     <p class="meta">2026 &middot; CLIP &middot; DQN / SAC (Stable-Baselines3) &middot; Gymnasium</p>
+    <p class="plinks"><a href="https://arxiv.org/abs/2310.12921">Original VLM-RM paper (arXiv)</a></p>
     <p>VLM-RM (ICLR 2024) uses CLIP similarity between a rendered frame and a text prompt as the reward. I reproduced it and analysed why the agents fail.</p>
     <ul>
       <li><b>False success in the reference code.</b> The CartPole test reported 100% success for an agent that never trained: learning started after the run ended, early termination was disabled, and any episode lasting 200 steps counted as a success.</li>
@@ -248,7 +271,7 @@
 
   <!-- TokenGait -->
   <div class="project" id="tokengait">
-    <h3>TokenGait: discrete-token world model for cross-embodiment locomotion</h3>
+    <h3><a href="#tokengait">TokenGait: discrete-token world model for cross-embodiment locomotion</a></h3>
     <p class="meta">2026 &middot; VQ-VAE &middot; causal transformer &middot; MuJoCo</p>
     <p>Proprioceptive trajectories from four quadrupeds (Unitree Go2 and A1, ANYmal-B and ANYmal-C) are compressed into a shared VQ-VAE codebook, and a causal transformer predicts future gait tokens. ANYmal-B is held out to test zero-shot transfer.</p>
     <table class="results">
@@ -268,8 +291,9 @@
 
   <!-- Thesis -->
   <div class="project" id="thesis">
-    <h3>Markerless patient registration for image-guided cranial surgery (M.S. thesis)</h3>
+    <h3><a href="#thesis">Markerless patient registration for image-guided cranial surgery (M.S. thesis)</a></h3>
     <p class="meta">2021 &ndash; 2025 &middot; IIT Madras, HTIC and Stryker &middot; stereo vision &middot; LEAStereo &middot; MATLAB, C++, Python</p>
+    <p class="plinks"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Z6AEI5AAAAAJ&amp;citation_for_view=Z6AEI5AAAAAJ:d1gkVwhDpl0C">Thesis (Google Scholar)</a><a href="https://ieeexplore.ieee.org/document/10991274">IECBES 2024 paper (IEEE Xplore)</a><a href="#pub-icassp">ICASSP 2026 paper (publication)</a></p>
     <p>Cranial navigation usually registers the patient to the preoperative CT with adhesive marker masks or by touching landmarks with a tracked pointer. Both are slow and error-prone. I built a stereo-vision system that registers the patient without markers or manual point selection.</p>
     <ul>
       <li><b>Stereo rig:</b> two Basler acA1920-155um cameras (Sony IMX174, 1920&times;1200 at 155 fps) on a 19&nbsp;cm baseline with 3.5&deg; toe-in and 12&nbsp;mm lenses, plus an RGB camera for colour mapping; 850&nbsp;nm filters and IR illumination for operating-room tracking conditions.</li>
@@ -288,8 +312,9 @@
 
   <!-- Spine -->
   <div class="project" id="spine">
-    <h3>AP/LP X-ray registration for robot-assisted spine surgery</h3>
+    <h3><a href="#spine">AP/LP X-ray registration for robot-assisted spine surgery</a></h3>
     <p class="meta">2022 &ndash; 2024 &middot; HTIC, IIT Madras &middot; imaging team</p>
+    <p class="plinks"><a href="https://arxiv.org/abs/2406.04644">System paper: Ansari et al., IEEE SII 2024 (arXiv)</a></p>
     <p>For HTIC's robot-assisted spine-surgery system, I worked in the imaging team on the 2D&ndash;2D registration pipeline between anteroposterior (AP) and lateral (LP) intraoperative X-rays, combining classical machine learning and deep learning. Registering the two views keeps the vertebral anatomy and the planned pedicle-screw trajectory consistent across both, which the robot then uses for guidance.</p>
     <div class="diagram"><img src="media/diag_spine.svg" alt="AP and lateral X-rays are registered into a common frame for linked screw planning and robot guidance"></div>
     <div class="grid g2">
@@ -346,14 +371,15 @@
 <section class="block" id="publications">
   <h2>Publications</h2>
   <ol class="pubs">
-    <li>Readout Failure Is Not Information Loss: A Head-Nullspace Stress Test for Representation Similarity. <span class="venue">UniReps Workshop, NeurIPS 2026.</span></li>
-    <li>Shadows of Doubt: Benchmarking Shadow-Based Spatial Reasoning in VLMs. <span class="venue">ICLR Workshop, 2026. Extended version under review at CVPR 2027.</span></li>
-    <li>Lost in Motion and Viewpoint: Spatio-Temporal Failures in VLMs. <span class="venue">ICLR Workshop, 2026.</span></li>
-    <li>Recursive Oversight Decomposition: Domain-Specific Validation in Post-AGI Science. <span class="venue">P-AGI Workshop, ICLR 2026.</span></li>
-    <li>Machine Vision Based Semi-Automated Patient Registration Method in a Stereo Camera Setup. <span class="venue">ICASSP 2026.</span></li>
-    <li>A Comparison of Stereo-Based Methods of 3D Reconstruction for Surface-Based Registration. <span class="venue">IEEE-EMBS IECBES 2024.</span></li>
-    <li>Stereo Vision-Based Markerless Registration Method for Image-Guided Cranial Surgery. <span class="venue">M.S. thesis, IIT Madras, 2025.</span></li>
+    <li id="pub-readout"><a href="https://openreview.net/forum?id=IV0YTUru1w">Readout Failure Is Not Information Loss: A Head-Nullspace Stress Test for Representation Similarity</a>. <span class="venue">UniReps Workshop, NeurIPS 2026.</span> <a class="plink" href="#readout">[project]</a></li>
+    <li id="pub-shadows">Shadows of Doubt: Benchmarking Shadow-Based Spatial Reasoning in VLMs. <span class="venue">ICLR Workshop, 2026. Extended version under review at CVPR 2027.</span> <a class="plink" href="#vlm-spatial">[project]</a></li>
+    <li id="pub-lost">Lost in Motion and Viewpoint: Spatio-Temporal Failures in VLMs. <span class="venue">ICLR Workshop, 2026.</span> <a class="plink" href="#vlm-spatial">[project]</a></li>
+    <li id="pub-rod"><a href="https://openreview.net/forum?id=QyCb2s0Lb3">Recursive Oversight Decomposition: Domain-Specific Validation in Post-AGI Science</a>. <span class="venue">P-AGI Workshop, ICLR 2026.</span></li>
+    <li id="pub-icassp">Machine Vision Based Semi-Automated Patient Registration Method in a Stereo Camera Setup. <span class="venue">ICASSP 2026.</span> <a class="plink" href="#thesis">[project]</a></li>
+    <li id="pub-iecbes"><a href="https://ieeexplore.ieee.org/document/10991274">A Comparison of Stereo-Based Methods of 3D Reconstruction for Surface-Based Registration</a>. <span class="venue">IEEE-EMBS IECBES 2024.</span> <a class="plink" href="#thesis">[project]</a></li>
+    <li id="pub-thesis"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Z6AEI5AAAAAJ&amp;citation_for_view=Z6AEI5AAAAAJ:d1gkVwhDpl0C">Stereo Vision-Based Markerless Registration Method for Image-Guided Cranial Surgery</a>. <span class="venue">M.S. thesis, IIT Madras, 2025.</span> <a class="plink" href="#thesis">[project]</a></li>
   </ol>
+  <p class="plinks" style="margin-top:14px">Also on <a href="https://scholar.google.com/citations?user=Z6AEI5AAAAAJ&amp;hl=en">Google Scholar</a></p>
 </section>
 
 </main>
